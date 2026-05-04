@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAIZEN CLUB — Менять и меняться</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a08;
+    --white: #f5f3ee;
+    --cream: #ede9e0;
+    --gold: #b8922a;
+    --gold-light: #d4a843;
+    --gold-muted: #c9a84c22;
+    --sage: #7a8c7e;
+    --text: #1a1a18;
+    --text-muted: #6b6b60;
+    --border: #d4cfc444;
+    --border-solid: #d4cfc4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── ORNAMENT SVG ── */
+  .ornament {
+    display: block;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto;
+    opacity: 0.35;
+  }
+  .ornament-sm { width: 36px; height: 36px; }
+  .ornament-line {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: center;
+    margin: 0 auto;
+  }
+  .ornament-line::before,
+  .ornament-line::after {
+    content: '';
+    flex: 1;
+    max-width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(10,10,8,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold-light); }
+  .nav-cta {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    padding: 8px 20px;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 60%, #1a1509 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 20%, #0f1208 0%, transparent 60%),
+      var(--black);
+  }
+
+  /* geometric pattern */
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image:
+      repeating-linear-gradient(0deg, var(--gold-light) 0px, transparent 1px, transparent 80px, var(--gold-light) 80px),
+      repeating-linear-gradient(90deg, var(--gold-light) 0px, transparent 1px, transparent 80px, var(--gold-light) 80px);
+  }
+
+  /* Islamic geometric overlay */
+  .hero-geo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    opacity: 0.03;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 760px; }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 32px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    animation: fadeUp 1s 0.15s ease both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-tagline {
+    margin-top: 32px;
+    font-size: 1rem;
+    font-weight: 300;
+    color: #9e9e90;
+    letter-spacing: 0.05em;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-desc {
+    margin-top: 48px;
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: #c5c2b8;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+    animation: fadeUp 1s 0.45s ease both;
+  }
+
+  .hero-actions {
+    margin-top: 56px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-ghost {
+    border: 1px solid #ffffff22;
+    color: #9e9e90;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeUp 1s 1s ease both;
+  }
+  .hero-scroll span {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #555550;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 100px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-full {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .section-full > * { max-width: 1100px; margin-left: auto; margin-right: auto; padding: 0 24px; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-body {
+    font-size: 1rem;
+    color: #9e9e90;
+    line-height: 1.8;
+    max-width: 580px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-solid), transparent);
+    margin: 0;
+  }
+
+  /* ── WHO SECTION ── */
+  .who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+    border: 1px solid var(--border);
+  }
+  .who-item {
+    padding: 36px 32px;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .who-item:hover { background: #ffffff04; }
+  .who-item-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .who-item-text {
+    font-size: 0.95rem;
+    color: #c5c2b8;
+    line-height: 1.7;
+  }
+  .who-item-text strong {
+    display: block;
+    color: var(--white);
+    font-weight: 500;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── VALUES ── */
+  .values-bg {
+    background: #0d0d0b;
+    padding: 100px 24px;
+  }
+  .values-inner { max-width: 1100px; margin: 0 auto; }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+  }
+  .value-card {
+    position: relative;
+    padding: 40px 32px;
+    border-top: 1px solid var(--border-solid);
+  }
+  .value-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+  }
+  .value-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    font-style: italic;
+    opacity: 0.7;
+  }
+  .value-name {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .value-desc {
+    font-size: 0.9rem;
+    color: #7a7a70;
+    line-height: 1.75;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-timeline {
+    margin-top: 60px;
+    position: relative;
+  }
+  .how-timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .how-step {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    padding: 0 0 48px 0;
+    padding-left: 60px;
+    position: relative;
+  }
+  .how-step::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 6px;
+    width: 13px;
+    height: 13px;
+    border: 1px solid var(--gold);
+    background: var(--black);
+    transform: rotate(45deg);
+  }
+  .how-step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    padding-top: 2px;
+    white-space: nowrap;
+  }
+  .how-step-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .how-step-content p {
+    font-size: 0.9rem;
+    color: #7a7a70;
+    line-height: 1.75;
+    max-width: 500px;
+  }
+
+  /* ── VIBE ── */
+  .vibe-section {
+    background: linear-gradient(135deg, #0f1208 0%, #0a0a08 40%, #100f08 100%);
+    padding: 100px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .vibe-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent 0px,
+      transparent 39px,
+      rgba(184,146,42,0.03) 39px,
+      rgba(184,146,42,0.03) 40px
+    );
+  }
+  .vibe-inner { max-width: 720px; margin: 0 auto; position: relative; }
+  .vibe-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.4;
+    margin: 40px 0;
+    opacity: 0.9;
+  }
+  .vibe-sub {
+    font-size: 0.85rem;
+    color: #7a7a70;
+    letter-spacing: 0.1em;
+    line-height: 1.8;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* ── FORMAT ── */
+  .format-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .format-item {
+    padding: 36px;
+    background: #0d0d0b;
+    border: 1px solid var(--border);
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    transition: border-color 0.3s;
+  }
+  .format-item:hover { border-color: #b8922a44; }
+  .format-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--gold-light);
+    opacity: 0.6;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .format-item h3 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .format-item p {
+    font-size: 0.9rem;
+    color: #6b6b60;
+    line-height: 1.7;
+  }
+
+  /* ── FAQ ── */
+  .faq-list {
+    margin-top: 60px;
+    border-top: 1px solid var(--border);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 28px 0;
+    cursor: pointer;
+  }
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .faq-q span {
+    font-size: 0.95rem;
+    color: var(--white);
+    font-weight: 400;
+  }
+  .faq-toggle {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border: 1px solid var(--border-solid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+    transition: transform 0.3s;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+  .faq-a {
+    font-size: 0.9rem;
+    color: #7a7a70;
+    line-height: 1.8;
+    margin-top: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, margin-top 0.3s;
+  }
+  .faq-item.open .faq-a { max-height: 200px; margin-top: 16px; }
+
+  /* ── FORM ── */
+  .form-section {
+    background: #0a0a08;
+    padding: 100px 24px;
+    position: relative;
+  }
+  .form-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .form-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .form-header { text-align: center; margin-bottom: 64px; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-family: 'DM Mono', monospace;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-solid);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 300;
+    padding: 12px 0;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+  .form-group select {
+    background: var(--black);
+    padding: 12px 8px;
+    border: 1px solid var(--border-solid);
+  }
+  .form-group select option { background: #111; }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: #3a3a35;
+    font-style: italic;
+  }
+  .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .form-submit {
+    text-align: center;
+    margin-top: 48px;
+  }
+  .btn-submit {
+    background: var(--gold);
+    color: var(--black);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 18px 60px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-submit::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .btn-submit:hover::after { transform: translateX(0); }
+  .btn-submit span { position: relative; z-index: 1; }
+
+  .form-note {
+    margin-top: 20px;
+    font-size: 0.75rem;
+    color: #4a4a45;
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* Success */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .form-success.show { display: block; }
+  .success-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    color: var(--gold-light);
+    font-style: italic;
+    margin-bottom: 24px;
+    opacity: 0.7;
+  }
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .success-text {
+    font-size: 0.9rem;
+    color: #7a7a70;
+    line-height: 1.8;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    padding: 60px 24px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .footer-logo span { color: var(--gold-light); }
+  .footer-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #4a4a45;
+    margin-bottom: 32px;
+  }
+  .footer-copy {
+    font-size: 0.75rem;
+    color: #3a3a35;
+    margin-top: 32px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .who-grid { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr; gap: 24px; }
+    .format-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+    .how-timeline::before { left: 12px; }
+    .how-step { padding-left: 44px; }
+    .how-step::before { left: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>✦</span> KAIZEN CLUB</a>
+  <a class="nav-cta" href="#apply">Подать заявку</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+
+  <!-- Islamic geometric pattern SVG -->
+  <svg class="hero-geo" viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="350" cy="350" r="340" stroke="#b8922a" stroke-width="0.5"/>
+    <circle cx="350" cy="350" r="280" stroke="#b8922a" stroke-width="0.5"/>
+    <circle cx="350" cy="350" r="220" stroke="#b8922a" stroke-width="0.5"/>
+    <polygon points="350,10 636,183 636,517 350,690 64,517 64,183" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+    <polygon points="350,70 591,210 591,490 350,630 109,490 109,210" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+    <line x1="350" y1="10" x2="350" y2="690" stroke="#b8922a" stroke-width="0.3"/>
+    <line x1="10" y1="350" x2="690" y2="350" stroke="#b8922a" stroke-width="0.3"/>
+    <line x1="64" y1="183" x2="636" y2="517" stroke="#b8922a" stroke-width="0.3"/>
+    <line x1="636" y1="183" x2="64" y2="517" stroke="#b8922a" stroke-width="0.3"/>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Закрытое сообщество · 2026</p>
+    <h1 class="hero-title">KAIZEN<br><em>CLUB</em></h1>
+    <p class="hero-tagline">改善 — Менять. Меняться. Расти.</p>
+    <p class="hero-desc">
+      Я собираю людей, которые хотят расти не на словах, а на деле.<br>
+      Без пустых разговоров. Только действие, отчётность и результат.
+    </p>
+    <div class="hero-actions">
+      <a href="#apply" class="btn-primary"><span>Подать заявку</span></a>
+      <a href="#about" class="btn-ghost">Узнать больше</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- WHO SECTION -->
+<section id="about">
+  <div class="reveal">
+    <span class="section-label">✦ 01 — Кому сюда</span>
+    <h2 class="section-title">Это место<br>не для <em>всех</em></h2>
+    <p class="section-body">
+      Мы отбираем людей, которые уже что-то делают. У тебя есть результаты —
+      в учёбе, спорте, языке или саморазвитии. Ты готов двигаться дальше.
+    </p>
+  </div>
+
+  <div class="who-grid reveal">
+    <div class="who-item">
+      <div class="who-item-num">01</div>
+      <div class="who-item-text">
+        <strong>Есть результаты</strong>
+        Учёба, спорт, язык, проекты — ты уже что-то строишь и можешь это показать.
+      </div>
+    </div>
+    <div class="who-item">
+      <div class="who-item-num">02</div>
+      <div class="who-item-text">
+        <strong>Английский B1–B2+</strong>
+        Уже есть база или активно к ней идёшь. Клуб работает с прицелом на глобальный контекст.
+      </div>
+    </div>
+    <div class="who-item">
+      <div class="who-item-num">03</div>
+      <div class="who-item-text">
+        <strong>Спорт и движение</strong>
+        Есть база — бег, зал, единоборства, что угодно. Главное — ты не стоишь на месте.
+      </div>
+    </div>
+    <div class="who-item">
+      <div class="who-item-num">04</div>
+      <div class="who-item-text">
+        <strong>Открыт к людям</strong>
+        Лёгкий на подъём, умеешь делиться, готов строить связи — не ради хайпа, а ради роста.
+      </div>
+    </div>
+    <div class="who-item">
+      <div class="who-item-num">05</div>
+      <div class="who-item-text">
+        <strong>Книги и цели</strong>
+        Интерес к развитию — не тренд, а часть твоей идентичности. Ты читаешь, ищешь, применяешь.
+      </div>
+    </div>
+    <div class="who-item">
+      <div class="who-item-num">06</div>
+      <div class="who-item-text">
+        <strong>2006–2009 г.р.</strong>
+        Одно поколение, один вайб, один уровень энергии. Это важно для химии внутри клуба.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VALUES -->
+<div class="values-bg">
+  <div class="values-inner">
+    <div class="reveal">
+      <div class="ornament-line">
+        <svg class="ornament ornament-sm" viewBox="0 0 36 36"><polygon points="18,2 34,18 18,34 2,18" stroke="#b8922a" stroke-width="0.8" fill="none"/><circle cx="18" cy="18" r="8" stroke="#b8922a" stroke-width="0.8" fill="none"/><circle cx="18" cy="18" r="2" fill="#b8922a"/></svg>
+      </div>
+      <br>
+      <span class="section-label" style="text-align:center;display:block;">✦ 02 — Ценности</span>
+      <h2 class="section-title" style="text-align:center;">На чём мы <em>стоим</em></h2>
+    </div>
+
+    <div class="values-grid reveal">
+      <div class="value-card">
+        <div class="value-icon">نية</div>
+        <div class="value-name">Намерение</div>
+        <p class="value-desc">Всё начинается с честного намерения. Мы делаем не для галочки — мы делаем ради роста. Каждое действие осознанно.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">أمانة</div>
+        <div class="value-name">Честность</div>
+        <p class="value-desc">Без фильтров и масок. Мы говорим правду — о целях, о провалах, о прогрессе. Только так можно расти по-настоящему.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">改善</div>
+        <div class="value-name">Кайдзен</div>
+        <p class="value-desc">Один процент лучше каждый день. Не революции, а стабильные улучшения. Маленькие шаги, которые суммируются в большой путь.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">علم</div>
+        <div class="value-name">Знание</div>
+        <p class="value-desc">Мы читаем, делимся, применяем. Знание — это ответственность. Если узнал — расскажи другим. Если понял — покажи на практике.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">صبر</div>
+        <div class="value-name">Терпение</div>
+        <p class="value-desc">Результат не приходит быстро. Мы понимаем это и не сдаёмся. Поддерживаем друг друга в трудные моменты — это и есть клуб.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">تعاون</div>
+        <div class="value-name">Братство</div>
+        <p class="value-desc">Мы растём вместе, не в конкуренции. Чужой успех — это вдохновение, не угроза. Здесь рады твоему прогрессу так же, как своему.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIBE -->
+<div class="vibe-section">
+  <div class="vibe-inner">
+    <div class="reveal">
+      <svg class="ornament" viewBox="0 0 60 60"><polygon points="30,4 56,18 56,42 30,56 4,42 4,18" stroke="#b8922a" stroke-width="0.8" fill="none"/><polygon points="30,14 46,23 46,37 30,46 14,37 14,23" stroke="#b8922a" stroke-width="0.4" fill="none"/><circle cx="30" cy="30" r="4" fill="#b8922a" opacity="0.5"/></svg>
+      <p class="vibe-quote">
+        «Покажи мне своё окружение —<br>и я скажу, кем ты станешь.»
+      </p>
+      <p class="vibe-sub">
+        Kaizen Club — это не чат с мотивационными постами. Это среда,<br>
+        где твои амбиции встречают реальных людей с реальными результатами.<br><br>
+        Утренние пробежки. Разборы книг в 23:00. Отчёты без прикрас.<br>
+        Поездки. Совместные тренировки. Звонки в нужный момент.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="reveal">
+    <span class="section-label">✦ 03 — Система</span>
+    <h2 class="section-title">Как это<br><em>работает</em></h2>
+    <p class="section-body">
+      Никакой самодеятельности. Чёткая структура, которая создаёт давление — в хорошем смысле.
+    </p>
+  </div>
+
+  <div class="how-timeline reveal">
+    <div class="how-step">
+      <div class="how-step-num">01</div>
+      <div class="how-step-content">
+        <h3>Цели и отчётность</h3>
+        <p>Ставим цели на неделю, месяц, квартал. Каждую неделю — короткий отчёт. Что сделал? Что не сделал? Почему? Никаких оправданий — только факты.</p>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-step-num">02</div>
+      <div class="how-step-content">
+        <h3>Встречи и синки</h3>
+        <p>Раз в 1–2 недели встречаемся — офлайн или онлайн. Разбираем прогресс, обсуждаем идеи, поддерживаем тех, кто застрял. Звонки — по необходимости.</p>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-step-num">03</div>
+      <div class="how-step-content">
+        <h3>Книги и обмен</h3>
+        <p>Прочитал — поделился. Не пересказом, а главным инсайтом и тем, что применишь. Мы не собираем знания, мы их передаём.</p>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-step-num">04</div>
+      <div class="how-step-content">
+        <h3>Челленджи и активности</h3>
+        <p>Общие вызовы — режим, спорт, привычки. Совместные пробежки, тренировки, выезды. Это не обязаловка, но это то, что строит настоящие связи.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAT -->
+<section>
+  <div class="reveal">
+    <span class="section-label">✦ 04 — Формат</span>
+    <h2 class="section-title">Что тебя<br><em>ждёт</em></h2>
+  </div>
+
+  <div class="format-grid reveal">
+    <div class="format-item">
+      <div class="format-icon">◈</div>
+      <div>
+        <h3>Встречи</h3>
+        <p>1 раз в 1–2 недели. Офлайн или онлайн. Фокус на разборе прогресса и обмене идеями.</p>
+      </div>
+    </div>
+    <div class="format-item">
+      <div class="format-icon">◈</div>
+      <div>
+        <h3>Еженедельная отчётность</h3>
+        <p>Короткие, честные апдейты каждую неделю. Создаёт нужное давление и видимость прогресса.</p>
+      </div>
+    </div>
+    <div class="format-item">
+      <div class="format-icon">◈</div>
+      <div>
+        <h3>Книжный клуб</h3>
+        <p>Читаем вместе. Делимся инсайтами. Применяем — и рассказываем об этом клубу.</p>
+      </div>
+    </div>
+    <div class="format-item">
+      <div class="format-icon">◈</div>
+      <div>
+        <h3>Спорт и движение</h3>
+        <p>Совместные пробежки, тренировки, общие челленджи по режиму и спортивным привычкам.</p>
+      </div>
+    </div>
+    <div class="format-item">
+      <div class="format-icon">◈</div>
+      <div>
+        <h3>Выезды</h3>
+        <p>Периодические активности вне привычного контекста. Именно там рождается настоящая близость.</p>
+      </div>
+    </div>
+    <div class="format-item">
+      <div class="format-icon">◈</div>
+      <div>
+        <h3>Созвоны</h3>
+        <p>Когда нужна обратная связь или разбор ситуации — клуб рядом. Не для болтовни, а для дела.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section>
+  <div class="reveal">
+    <span class="section-label">✦ 05 — FAQ</span>
+    <h2 class="section-title">Частые<br><em>вопросы</em></h2>
+  </div>
+
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>Клуб платный?</span>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">На данном этапе — нет. Клуб строится на взаимном вкладе и энергии участников. В будущем формат может измениться, но это всегда будет открыто обсуждаться с командой.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>Сколько будет участников?</span>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">Мы сознательно держим клуб небольшим — это не массовый проект. Фокус на качестве отношений и реальном влиянии на каждого участника.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>Что если я не смогу выполнить все обязательства?</span>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">Жизнь бывает разной. Важна честность — если что-то не получилось, ты говоришь об этом открыто. Систематическое отсутствие без причины — повод для разговора.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>Я из другого города — можно вступить?</span>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">Да. Часть встреч проходит онлайн. Офлайн-активности будут планироваться заранее, чтобы все могли участвовать при желании.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>Когда узнаю о решении по заявке?</span>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">Мы рассматриваем каждую заявку индивидуально. После закрытия текущего набора свяжемся лично — обычно в течение 1–2 недель.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div style="background: linear-gradient(135deg, #0f0e09, #1a1608); padding: 80px 24px; text-align: center; position: relative; overflow: hidden;">
+  <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent 0,transparent 39px,rgba(184,146,42,0.04) 39px,rgba(184,146,42,0.04) 40px);"></div>
+  <div style="position:relative;max-width:600px;margin:0 auto;" class="reveal">
+    <span class="section-label" style="text-align:center;display:block;">✦ Осталось мест ограничено</span>
+    <h2 class="section-title" style="text-align:center;">Готов расти<br>по-<em>настоящему?</em></h2>
+    <p style="color:#7a7a70;font-size:0.95rem;line-height:1.8;margin-bottom:40px;">
+      Не думай слишком долго. Те, кто тянет с решением — обычно и не приходят.<br>
+      Если резонирует — подавай заявку сейчас.
+    </p>
+    <a href="#apply" class="btn-primary"><span>Подать заявку →</span></a>
+  </div>
+</div>
+
+<!-- APPLICATION FORM -->
+<div class="form-section" id="apply">
+  <div class="form-inner">
+    <div class="form-header reveal">
+      <svg class="ornament" viewBox="0 0 60 60" style="margin-bottom:24px"><polygon points="30,4 56,18 56,42 30,56 4,42 4,18" stroke="#b8922a" stroke-width="0.8" fill="none"/><polygon points="30,14 46,23 46,37 30,46 14,37 14,23" stroke="#b8922a" stroke-width="0.4" fill="none"/><circle cx="30" cy="30" r="4" fill="#b8922a" opacity="0.5"/></svg>
+      <span class="section-label" style="display:block;text-align:center;">✦ Вступление в клуб</span>
+      <h2 class="section-title" style="text-align:center;">Анкета<br><em>участника</em></h2>
+      <p style="color:#7a7a70;font-size:0.9rem;text-align:center;line-height:1.8;max-width:500px;margin:0 auto;">
+        Отвечай честно и развёрнуто. Именно ответы показывают, подходишь ли ты —
+        а не то, что ты хочешь показать.
+      </p>
+    </div>
+
+    <div id="formContainer">
+      <form id="applyForm">
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Имя *</label>
+            <input type="text" placeholder="Как тебя зовут" required>
+          </div>
+
+          <div class="form-group">
+            <label>Возраст *</label>
+            <input type="number" placeholder="Твой возраст" min="16" max="22" required>
+          </div>
+
+          <div class="form-group">
+            <label>Город *</label>
+            <input type="text" placeholder="Где ты находишься" required>
+          </div>
+
+          <div class="form-group">
+            <label>Уровень английского *</label>
+            <select required>
+              <option value="" disabled selected>Выбери уровень</option>
+              <option>A2 — начальный</option>
+              <option>B1 — средний</option>
+              <option>B2 — выше среднего</option>
+              <option>C1 — продвинутый</option>
+              <option>C2 — близко к носителю</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Религия</label>
+            <input type="text" placeholder="Необязательно">
+          </div>
+
+          <div class="form-group">
+            <label>Чем сейчас занимаешься *</label>
+            <input type="text" placeholder="Учёба, работа, проекты..." required>
+          </div>
+
+          <div class="form-group full">
+            <label>Твои цели на ближайшие 3–6 месяцев *</label>
+            <textarea placeholder="Что конкретно хочешь достичь? Чем конкретнее — тем лучше." required></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label>Почему хочешь вступить в клуб? *</label>
+            <textarea placeholder="Что привело тебя сюда? Что ищешь в сообществе?" required></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label>Что ты можешь привнести в сообщество? *</label>
+            <textarea placeholder="Твои навыки, опыт, энергия — что получат другие от твоего присутствия?" required></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label>Опыт в спорте *</label>
+            <textarea placeholder="Какой спорт, как давно, каков уровень? Бег, зал, борьба, баскетбол — что угодно." required></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label>Сколько времени готов уделять развитию в неделю? *</label>
+            <select required>
+              <option value="" disabled selected>Выбери вариант</option>
+              <option>2–3 часа в неделю</option>
+              <option>4–6 часов в неделю</option>
+              <option>7–10 часов в неделю</option>
+              <option>10+ часов в неделю</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn-submit"><span>Подать заявку</span></button>
+          <p class="form-note">* Обязательные поля. Мы свяжемся лично после рассмотрения анкеты.</p>
+        </div>
+      </form>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <div class="success-icon">✦</div>
+      <h3 class="success-title">Заявка принята.</h3>
+      <p class="success-text">
+        Мы свяжемся с тобой после отбора.<br><br>
+        Не торопись — если ты тот, кого мы ищем,<br>мы обязательно напишем.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KAIZEN <span>CLUB</span></div>
+  <div class="footer-sub">Менять и меняться · 改善 · 2026</div>
+  <div style="display:flex;justify-content:center;gap:40px;margin-top:0;">
+    <svg class="ornament ornament-sm" viewBox="0 0 36 36" style="opacity:0.2"><polygon points="18,2 34,18 18,34 2,18" stroke="#b8922a" stroke-width="0.8" fill="none"/><circle cx="18" cy="18" r="8" stroke="#b8922a" stroke-width="0.8" fill="none"/><circle cx="18" cy="18" r="2" fill="#b8922a"/></svg>
+  </div>
+  <p class="footer-copy">© 2026 Kaizen Club. Закрытое сообщество.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // FAQ
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // Form submit
+  document.getElementById('applyForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('formContainer').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+    window.scrollTo({ top: document.getElementById('formSuccess').offsetTop - 100, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
